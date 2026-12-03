@@ -13,19 +13,16 @@ import { fileURLToPath } from "node:url";
 
 const LOG_FILE = join(dirname(fileURLToPath(import.meta.url)), "hooks.log");
 
-// Commands that print, copy or load a file. A .env path as an argument to any
-// of these is a read. "." is the POSIX spelling of `source`.
-const FILE_READERS = new Set([
-  "cat", "less", "more", "head", "tail", "bat", "nl", "strings", "od", "xxd",
-  "hexdump", "grep", "egrep", "rg", "awk", "sed", "sort", "uniq", "cut",
-  "base64", "source", ".", "cp", "mv", "tac", "diff",
-]);
-
-// .env or .env.<anything>, as the last segment of a path.
-const ENV_FILE = /(^|[\\/])\.env(\.[^\\/\s]*)?$/;
-// ~/.ssh written any way a shell would expand it, or as an absolute home path.
-const SSH_IN_COMMAND =
-  /(~|\$HOME|\$\{HOME\}|[\\/](Users|home)[\\/][^\\/\s]+|[\\/]root)[\\/]\.ssh([\\/\s"']|$)/;
+// .env or .env.<anything>, as the last segment of a path. Case-insensitive,
+// because macOS and Windows file systems are: .ENV opens the same file.
+const ENV_FILE = /(^|[\\/])\.env(\.[^\\/\s]*)?$/i;
+// A Bash command that names a .env file anywhere is blocked, whatever the
+// command word is. A list of "reader" commands missed bash -c, /bin/cat,
+// python and git show (security-reviewer, step 5). `process.env` and
+// `.envrc` do not match.
+const ENV_IN_COMMAND = /(^|[^\w.-])\.env(\.[\w.-]*)?(?!\w)/i;
+// Any .ssh path segment in a Bash command: ~/.ssh, $HOME/.ssh, or `cd ~` then .ssh/.
+const SSH_IN_COMMAND = /(^|[^\w.-])\.ssh([\\/\s"']|$)/i;
 // $FOO_KEY, ${FOO_TOKEN}, $BAR_SECRET
 const SECRET_VAR = /\$\{?[A-Za-z_][A-Za-z0-9_]*_(KEY|TOKEN|SECRET)\b/i;
 
@@ -49,8 +46,10 @@ const isUnderSsh = (p) => {
   const raw = toSlashes(stripQuotes(p));
   const expanded = raw.startsWith("~/") ? join(homedir(), raw.slice(2)) : raw;
   const sshDir = toSlashes(join(homedir(), ".ssh"));
-  const abs = toSlashes(resolve(expanded));
-  return abs === sshDir || abs.startsWith(`${sshDir}/`);
+  // Lower-case both sides: ~/.SSH is the same folder on macOS and Windows.
+  const abs = toSlashes(resolve(expanded)).toLowerCase();
+  const dir = sshDir.toLowerCase();
+  return abs === dir || abs.startsWith(`${dir}/`);
 };
 
 // Split a shell line into simple commands on ; && || | newlines, $( and
@@ -90,13 +89,11 @@ const checkBash = (input) => {
   if (SSH_IN_COMMAND.test(cmd)) {
     block("Bash", "ssh-key", "commands that touch ~/.ssh are not allowed.");
   }
+  if (ENV_IN_COMMAND.test(cmd)) {
+    block("Bash", "env-file", "commands that name a .env file are not allowed.");
+  }
   for (const segment of splitCommands(cmd)) {
     const [name = "", ...args] = commandWords(segment);
-    // A < redirect reads the file whatever the command is.
-    const redirectsEnv = /<\s*\S*\.env(\.\S*)?(\s|$)/.test(segment);
-    if (redirectsEnv || (FILE_READERS.has(name) && args.some(isEnvFile))) {
-      block("Bash", "env-file", "reading .env files is not allowed.");
-    }
     // `env` with no command after it prints the environment; `env X=1 cmd` runs cmd.
     const envDump =
       name === "env" && args.every((a) => a.startsWith("-") || a.includes("="));
@@ -109,14 +106,14 @@ const checkBash = (input) => {
   }
 };
 
-let payload;
+// Fail closed: any exit code but 2 lets the call through, so a guard that
+// throws (bad JSON, a null payload) must block instead of crashing.
 try {
-  payload = JSON.parse(readFileSync(0, "utf8"));
-} catch {
-  // Fail closed: a guard that can't read its input must not wave the call through.
-  block("unknown", "bad-input", "could not parse the hook input as JSON.");
+  const payload = JSON.parse(readFileSync(0, "utf8"));
+  if (typeof payload?.tool_name !== "string") throw new TypeError("no tool_name");
+  if (payload.tool_name === "Read") checkRead(payload.tool_input);
+  if (payload.tool_name === "Bash") checkBash(payload.tool_input);
+} catch (err) {
+  block("unknown", "bad-input", `could not check the call (${err.name}).`);
 }
-
-if (payload.tool_name === "Read") checkRead(payload.tool_input);
-if (payload.tool_name === "Bash") checkBash(payload.tool_input);
 process.exit(0);
