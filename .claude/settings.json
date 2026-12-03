@@ -1,26 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "allow": [
-      "Bash(yarn start)",
-      "Bash(yarn test:app *)",
-      "Bash(yarn test:typecheck)",
-      "Bash(yarn test:code)",
-      "Bash(yarn fix)",
-      "Bash(git status *)",
-      "Bash(git diff *)",
-      "Bash(git log *)",
-      "Skill(adversarial-review)"
-    ],
-    "ask": [
-      "Bash(git push *)",
-      "Bash(gh pr create *)"
-    ],
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(~/.ssh/**)"
-    ]
+    "allow": ["Bash(yarn start)", "Bash(yarn test:app *)", "Bash(yarn test:typecheck)", "Bash(yarn test:code)", "Bash(yarn fix)", "Bash(git status *)", "Skill(adversarial-review)"],
+    "ask": ["Bash(git push *)", "Bash(gh pr create *)"],
+    "deny": ["Read(**/.env)", "Read(**/.env.*)", "Read(~/.ssh/**)", "Edit(./.claude/hooks/**)", "Write(./.claude/hooks/**)"]
   },
   "hooks": {
     "PreToolUse": [
@@ -29,7 +12,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-secrets.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-secrets.mjs\" || exit 2"
           }
         ]
       }
