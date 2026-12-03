@@ -118,6 +118,7 @@ export type ActionName =
   | "distributeVertically"
   | "flipHorizontal"
   | "flipVertical"
+  | "resetRotation"
   | "deselect"
   | "viewMode"
   | "exportWithDarkMode"
