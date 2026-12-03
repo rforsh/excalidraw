@@ -9,7 +9,8 @@
       "Bash(yarn fix)",
       "Bash(git status *)",
       "Bash(git diff *)",
-      "Bash(git log *)"
+      "Bash(git log *)",
+      "Skill(adversarial-review)"
     ],
     "ask": [
       "Bash(git push *)",
