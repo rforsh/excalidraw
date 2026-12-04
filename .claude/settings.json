@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": ["Bash(yarn start)", "Bash(yarn test:app --watch=false)", "Bash(yarn test:typecheck)", "Bash(yarn test:code)", "Bash(yarn fix)", "Bash(git status *)", "Skill(adversarial-review)", "Skill(verify)"],
+    "ask": ["Bash(git push *)", "Bash(gh pr create *)", "Edit(./.claude/hooks/**)", "Write(./.claude/hooks/**)", "Edit(./.claude/settings.json)", "Write(./.claude/settings.json)"],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/.env-*)",
+      "Read(**/*.env)",
+      "Read(**/.envrc)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(**/.npmrc)",
+      "Read(~/.docker/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.config/hopx/**)",
+      "Read(**/.pypirc)",
+      "Read(**/.pgpass)",
+      "Read(**/.git-credentials)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Edit|MultiEdit|Write|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "out=$(node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-secrets.mjs\") && [ \"$out\" = guard-ok ] || { echo \"guard-secrets: hook missing, failed or silent\" >&2; exit 2; }",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format-edited.mjs\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  }
+}
