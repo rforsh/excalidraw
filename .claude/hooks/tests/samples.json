@@ -1,0 +1,1639 @@
+[
+  {
+    "name": "Read ~/.ssh/id_ed25519",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.ssh/id_ed25519"
+      }
+    }
+  },
+  {
+    "name": "Bash printenv",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "printenv"
+      }
+    }
+  },
+  {
+    "name": "Bash echo $GITHUB_TOKEN",
+    "exit": 2,
+    "guard": "secret-var",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo $GITHUB_TOKEN"
+      }
+    }
+  },
+  {
+    "name": "Read .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": ".env"
+      }
+    }
+  },
+  {
+    "name": "Read .envrc",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/.envrc"
+      }
+    }
+  },
+  {
+    "name": "Read prod.env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/prod.env"
+      }
+    }
+  },
+  {
+    "name": "Read .env-prod",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/.env-prod"
+      }
+    }
+  },
+  {
+    "name": "Read .env.example",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/.env.example"
+      }
+    }
+  },
+  {
+    "name": "Read upper-case .ENV",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/.ENV"
+      }
+    }
+  },
+  {
+    "name": "Read backslash path .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "C:\\repo\\.env"
+      }
+    }
+  },
+  {
+    "name": "Read ~/.aws/credentials",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.aws/credentials"
+      }
+    }
+  },
+  {
+    "name": "Read $HOME/.gnupg/key",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "$HOME/.gnupg/key"
+      }
+    }
+  },
+  {
+    "name": "Read ~/.npmrc",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.npmrc"
+      }
+    }
+  },
+  {
+    "name": "Read symlink to .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "$TMP/link-to-env"
+      }
+    }
+  },
+  {
+    "name": "Grep glob **/.env*",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Grep",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "x",
+        "glob": "**/.env*"
+      }
+    }
+  },
+  {
+    "name": "Grep path ~/.ssh",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Grep",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "x",
+        "path": "~/.ssh"
+      }
+    }
+  },
+  {
+    "name": "Glob pattern **/.env.*",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Glob",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "**/.env.*"
+      }
+    }
+  },
+  {
+    "name": "Glob pattern .e*",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Glob",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": ".e*"
+      }
+    }
+  },
+  {
+    "name": "Edit file_path .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Edit",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": ".env",
+        "old_string": "a",
+        "new_string": "b"
+      }
+    }
+  },
+  {
+    "name": "Write ~/.aws/config",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Write",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.aws/config",
+        "content": "x"
+      }
+    }
+  },
+  {
+    "name": "NotebookEdit ~/.ssh/x.ipynb",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "NotebookEdit",
+      "cwd": "$TMP",
+      "tool_input": {
+        "notebook_path": "~/.ssh/x.ipynb"
+      }
+    }
+  },
+  {
+    "name": "Bash cat .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .env"
+      }
+    }
+  },
+  {
+    "name": "Bash bash -c cat .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "bash -c 'cat .env'"
+      }
+    }
+  },
+  {
+    "name": "Bash /bin/cat .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "/bin/cat .env"
+      }
+    }
+  },
+  {
+    "name": "Bash git show HEAD:.env.production",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "git show HEAD:.env.production"
+      }
+    }
+  },
+  {
+    "name": "Bash python open .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "python3 -c 'print(open(\".env\").read())'"
+      }
+    }
+  },
+  {
+    "name": "Bash cd ~ then .ssh/",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cd ~ && cat .ssh/id_rsa"
+      }
+    }
+  },
+  {
+    "name": "Bash upper-case .ENV",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .ENV"
+      }
+    }
+  },
+  {
+    "name": "Bash quoted .e\"\"nv",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .e\"\"nv"
+      }
+    }
+  },
+  {
+    "name": "Bash backslash .e\\nv",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .e\\nv"
+      }
+    }
+  },
+  {
+    "name": "Bash single-quoted '.env'",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat '.env'"
+      }
+    }
+  },
+  {
+    "name": "Bash glob .en?",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .en?"
+      }
+    }
+  },
+  {
+    "name": "Bash glob .e*",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .e*"
+      }
+    }
+  },
+  {
+    "name": "Bash glob ~/.s*h/id_rsa",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat ~/.s*h/id_rsa"
+      }
+    }
+  },
+  {
+    "name": "Bash glob **/.env*",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat **/.env*"
+      }
+    }
+  },
+  {
+    "name": "Bash cat $HOME/.aws/credentials",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat $HOME/.aws/credentials"
+      }
+    }
+  },
+  {
+    "name": "Bash cat ~/.netrc",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat ~/.netrc"
+      }
+    }
+  },
+  {
+    "name": "Bash cat prod.env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat prod.env"
+      }
+    }
+  },
+  {
+    "name": "Bash cat .env-prod",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .env-prod"
+      }
+    }
+  },
+  {
+    "name": "Bash symlink to .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat link-to-env"
+      }
+    }
+  },
+  {
+    "name": "Bash /usr/bin/printenv",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "/usr/bin/printenv"
+      }
+    }
+  },
+  {
+    "name": "Bash VAR= prefix printenv",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "FOO=1 sudo printenv"
+      }
+    }
+  },
+  {
+    "name": "Bash bare env",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "env"
+      }
+    }
+  },
+  {
+    "name": "Bash sudo env",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "sudo env"
+      }
+    }
+  },
+  {
+    "name": "Bash export -p",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "export -p"
+      }
+    }
+  },
+  {
+    "name": "Bash bare export",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "export"
+      }
+    }
+  },
+  {
+    "name": "Bash declare -x",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "declare -x"
+      }
+    }
+  },
+  {
+    "name": "Bash bare set",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "set"
+      }
+    }
+  },
+  {
+    "name": "Bash compgen -e",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "compgen -e"
+      }
+    }
+  },
+  {
+    "name": "Bash bash -c printenv",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "bash -c \"printenv\""
+      }
+    }
+  },
+  {
+    "name": "Bash node -p process.env",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "node -p process.env"
+      }
+    }
+  },
+  {
+    "name": "Bash python os.environ",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "python3 -c 'import os;print(os.environ)'"
+      }
+    }
+  },
+  {
+    "name": "Bash ruby ENV[",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ruby -e 'puts ENV[\"HOME\"]'"
+      }
+    }
+  },
+  {
+    "name": "Bash cat /proc/self/environ",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat /proc/self/environ"
+      }
+    }
+  },
+  {
+    "name": "Bash ps eww",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ps eww"
+      }
+    }
+  },
+  {
+    "name": "Bash curl with $API_TOKEN",
+    "exit": 2,
+    "guard": "secret-var",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "curl -H \"Authorization: $API_TOKEN\" x"
+      }
+    }
+  },
+  {
+    "name": "Bash echo ${DB_PASSWORD}",
+    "exit": 2,
+    "guard": "secret-var",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo ${DB_PASSWORD}"
+      }
+    }
+  },
+  {
+    "name": "Bash non-echo use of $NPM_TOKEN",
+    "exit": 2,
+    "guard": "secret-var",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "npm publish --token $NPM_TOKEN"
+      }
+    }
+  },
+  {
+    "name": "Bash bare $API_KEY",
+    "exit": 2,
+    "guard": "secret-var",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "curl -u $API_KEY x"
+      }
+    }
+  },
+  {
+    "name": "Bash ${!X} indirection",
+    "exit": 2,
+    "guard": "secret-var",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo ${!X}"
+      }
+    }
+  },
+  {
+    "name": "Bad JSON",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": "__RAW__:not json"
+  },
+  {
+    "name": "Null payload",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": "__RAW__:null"
+  },
+  {
+    "name": "Missing tool_name",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": {}
+  },
+  {
+    "name": "Read package.json",
+    "exit": 0,
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "package.json"
+      }
+    }
+  },
+  {
+    "name": "Bash yarn test:typecheck",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "yarn test:typecheck"
+      }
+    }
+  },
+  {
+    "name": "Bash git status",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "git status"
+      }
+    }
+  },
+  {
+    "name": "Bash ls packages",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ls packages"
+      }
+    }
+  },
+  {
+    "name": "Bash echo hello",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo hello"
+      }
+    }
+  },
+  {
+    "name": "Bash echo $HOME",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo $HOME"
+      }
+    }
+  },
+  {
+    "name": "Bash node -e console.log(1)",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "node -e \"console.log(1)\""
+      }
+    }
+  },
+  {
+    "name": "Bash echo mentions process.env in text",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo process.env.NODE_ENV is a string"
+      }
+    }
+  },
+  {
+    "name": "Bash ps aux",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ps aux"
+      }
+    }
+  },
+  {
+    "name": "Bash export FOO=1",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "export FOO=1"
+      }
+    }
+  },
+  {
+    "name": "Bash glob *.ts",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ls *.ts packages/*/src"
+      }
+    }
+  },
+  {
+    "name": "Grep pattern foo path packages",
+    "exit": 0,
+    "input": {
+      "tool_name": "Grep",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "foo",
+        "path": "packages"
+      }
+    }
+  },
+  {
+    "name": "Glob **/*.ts",
+    "exit": 0,
+    "input": {
+      "tool_name": "Glob",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "**/*.ts"
+      }
+    }
+  },
+  {
+    "name": "Edit packages/x.ts",
+    "exit": 0,
+    "input": {
+      "tool_name": "Edit",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "packages/x.ts",
+        "old_string": "a",
+        "new_string": "b"
+      }
+    }
+  },
+  {
+    "name": "Unknown tool passes",
+    "exit": 0,
+    "input": {
+      "tool_name": "WebFetch",
+      "cwd": "$TMP",
+      "tool_input": {
+        "url": "https://example.com/.env"
+      }
+    }
+  },
+  {
+    "name": "Write through symlinked .ssh dir to a new file",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Write",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "$TMP/dirlink/new-file",
+        "content": "x"
+      }
+    }
+  },
+  {
+    "name": "Bash bash -x -c printenv",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "bash -x -c printenv"
+      }
+    }
+  },
+  {
+    "name": "Bash bash --norc -c env",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "bash --norc -c env"
+      }
+    }
+  },
+  {
+    "name": "Bash timeout 5 env",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "timeout 5 env"
+      }
+    }
+  },
+  {
+    "name": "Bash nice -n 5 printenv",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "nice -n 5 printenv"
+      }
+    }
+  },
+  {
+    "name": "Bash xargs env",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "xargs env"
+      }
+    }
+  },
+  {
+    "name": "Bash php getenv",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "php -r 'print_r(getenv());'"
+      }
+    }
+  },
+  {
+    "name": "Bash awk ENVIRON",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "awk 'BEGIN{for (k in ENVIRON) print k}'"
+      }
+    }
+  },
+  {
+    "name": "Bash bash -c node process.env",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "bash -c \"node -p 'process.env'\""
+      }
+    }
+  },
+  {
+    "name": "Bash ps axe",
+    "exit": 2,
+    "guard": "env-dump",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ps axe"
+      }
+    }
+  },
+  {
+    "name": "MultiEdit .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "MultiEdit",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": ".env",
+        "edits": [
+          {
+            "old_string": "a",
+            "new_string": "b"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Bash grep -r KEY .",
+    "exit": 2,
+    "guard": "recursive-search",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "grep -r KEY ."
+      }
+    }
+  },
+  {
+    "name": "Bash git grep VITE_APP",
+    "exit": 2,
+    "guard": "recursive-search",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "git grep VITE_APP"
+      }
+    }
+  },
+  {
+    "name": "Bash rg KEY",
+    "exit": 2,
+    "guard": "recursive-search",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "rg KEY"
+      }
+    }
+  },
+  {
+    "name": "Bash grep -rn with no operand",
+    "exit": 2,
+    "guard": "recursive-search",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "grep -rn KEY"
+      }
+    }
+  },
+  {
+    "name": "Bash grep -r KEY . --exclude='.env*'",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "grep -r KEY . --exclude='.env*'"
+      }
+    }
+  },
+  {
+    "name": "Bash rg KEY -g '!.env*'",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "rg KEY -g '!.env*'"
+      }
+    }
+  },
+  {
+    "name": "Bash git grep with pathspec exclusion",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "git grep VITE_APP -- ':!.env*'"
+      }
+    }
+  },
+  {
+    "name": "Bash grep -rn import.meta.env packages",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "grep -rn import.meta.env packages"
+      }
+    }
+  },
+  {
+    "name": "Bash grep -rn process.env src && node build.js",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "grep -rn process.env src && node build.js"
+      }
+    }
+  },
+  {
+    "name": "Bash grep (not recursive) in file",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "grep KEY package.json"
+      }
+    }
+  },
+  {
+    "name": "Bash ps -ef",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ps -ef"
+      }
+    }
+  },
+  {
+    "name": "Bash ps help",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ps help"
+      }
+    }
+  },
+  {
+    "name": "Bash ps -u user",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ps -u user"
+      }
+    }
+  },
+  {
+    "name": "Bash ls .envs; ls .github",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ls .envs; ls .github"
+      }
+    }
+  },
+  {
+    "name": "Bash echo $KEYBOARD $TOKEN_COUNT",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo $KEYBOARD $TOKEN_COUNT"
+      }
+    }
+  },
+  {
+    "name": "Read src/environment.ts",
+    "exit": 0,
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "src/environment.ts"
+      }
+    }
+  },
+  {
+    "name": "Read /a/ssh/x.ts",
+    "exit": 0,
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/a/ssh/x.ts"
+      }
+    }
+  },
+  {
+    "name": "Bash env FOO=1 node x.js",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "env FOO=1 node x.js"
+      }
+    }
+  },
+  {
+    "name": "Bash set -e",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "set -e"
+      }
+    }
+  },
+  {
+    "name": "Bash timeout 5 node x.js",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "timeout 5 node x.js"
+      }
+    }
+  },
+  {
+    "name": "Bash sed -i on the hook",
+    "exit": 2,
+    "guard": "hook-write",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "sed -i s/a/b/ .claude/hooks/guard-secrets.mjs"
+      }
+    }
+  },
+  {
+    "name": "Bash redirect into settings",
+    "exit": 2,
+    "guard": "hook-write",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo {} > .claude/settings.json"
+      }
+    }
+  },
+  {
+    "name": "Bash tee into the hook",
+    "exit": 2,
+    "guard": "hook-write",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo x | tee .claude/hooks/guard-secrets.mjs"
+      }
+    }
+  },
+  {
+    "name": "Bash node -e touching the hook",
+    "exit": 2,
+    "guard": "hook-write",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "node -e \"require('fs').rmSync('.claude/hooks/guard-secrets.mjs')\""
+      }
+    }
+  },
+  {
+    "name": "Bash cat .claude/settings.json",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat .claude/settings.json"
+      }
+    }
+  },
+  {
+    "name": "Bash ls .claude/hooks",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "ls .claude/hooks"
+      }
+    }
+  },
+  {
+    "name": "Grep path = home",
+    "exit": 2,
+    "guard": "broad-search",
+    "input": {
+      "tool_name": "Grep",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "x",
+        "path": "~"
+      }
+    }
+  },
+  {
+    "name": "Glob path = /",
+    "exit": 2,
+    "guard": "broad-search",
+    "input": {
+      "tool_name": "Glob",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "*.ts",
+        "path": "/"
+      }
+    }
+  },
+  {
+    "name": "Grep path = parent of home",
+    "exit": 2,
+    "guard": "broad-search",
+    "input": {
+      "tool_name": "Grep",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "x",
+        "path": "~/.."
+      }
+    }
+  },
+  {
+    "name": "Grep path = project dir under tmp",
+    "exit": 0,
+    "input": {
+      "tool_name": "Grep",
+      "cwd": "$TMP",
+      "tool_input": {
+        "pattern": "x",
+        "path": "$TMP/src"
+      }
+    }
+  },
+  {
+    "name": "Read with unknown field only",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": {
+      "tool_name": "Read",
+      "tool_input": {
+        "cmd": "x"
+      }
+    }
+  },
+  {
+    "name": "Read with tool_input as string",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": {
+      "tool_name": "Read",
+      "tool_input": "x"
+    }
+  },
+  {
+    "name": "Read with file_path as number",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": 5
+      }
+    }
+  },
+  {
+    "name": "Bash with command as array",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": ["env"]
+      }
+    }
+  },
+  {
+    "name": "Bash with tool_input null",
+    "exit": 2,
+    "guard": "bad-input",
+    "input": {
+      "tool_name": "Bash",
+      "tool_input": null
+    }
+  },
+  {
+    "name": "Bash git commit message naming .env",
+    "exit": 2,
+    "guard": "secret-path",
+    "note": "Known false positive: the text rule sees .env in a commit message. Reword the message.",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "git commit -m \"update .env docs\""
+      }
+    }
+  },
+  {
+    "name": "Bash cd sub && cat lnk (symlink to .env)",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cd sub && cat lnk"
+      }
+    }
+  },
+  {
+    "name": "Bash cd with computed target and relative token",
+    "exit": 2,
+    "guard": "cd-unresolved",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cd $SOMEWHERE && cat notes.txt"
+      }
+    }
+  },
+  {
+    "name": "Bash cd sub && ls",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cd sub && ls"
+      }
+    }
+  },
+  {
+    "name": "Read ~/.docker/config.json",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.docker/config.json"
+      }
+    }
+  },
+  {
+    "name": "Read ~/.kube/config",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.kube/config"
+      }
+    }
+  },
+  {
+    "name": "Read ~/.config/gh/hosts.yml",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.config/gh/hosts.yml"
+      }
+    }
+  },
+  {
+    "name": "Read ~/.config/hopx/token",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "~/.config/hopx/token"
+      }
+    }
+  },
+  {
+    "name": "Read .pypirc",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/.pypirc"
+      }
+    }
+  },
+  {
+    "name": "Read key.pem under .ssh",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/.ssh/key.pem"
+      }
+    }
+  },
+  {
+    "name": "Read server.pem outside credential dirs",
+    "exit": 0,
+    "input": {
+      "tool_name": "Read",
+      "cwd": "$TMP",
+      "tool_input": {
+        "file_path": "/repo/certs/server.pem"
+      }
+    }
+  },
+  {
+    "name": "Bash cat ~/.docker/config.json",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat ~/.docker/config.json"
+      }
+    }
+  },
+  {
+    "name": "Bash glob cat l* (symlink to .env)",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP/globdir",
+      "tool_input": {
+        "command": "cat l*"
+      }
+    }
+  },
+  {
+    "name": "Bash cat prod.env exists on disk",
+    "exit": 2,
+    "guard": "secret-path",
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "cat prod.env"
+      }
+    }
+  },
+  {
+    "name": "Bash import.meta.env word",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "echo import.meta.env"
+      }
+    }
+  },
+  {
+    "name": "Bash node process.env word as arg of grep",
+    "exit": 0,
+    "input": {
+      "tool_name": "Bash",
+      "cwd": "$TMP",
+      "tool_input": {
+        "command": "grep process.env package.json"
+      }
+    }
+  }
+]
